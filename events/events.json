@@ -16,15 +16,12 @@
     {
       "slug": "namdaemun",
       "short": "namdaemun",
-      "unlisted": true,
       "name": "남대문시장",
-      "venue": "남대문시장",
+      "venue": "서울 중구 · 회현역 5번 출구",
       "city": "서울 중구",
-      "start": "2026-11-21",
-      "end": "2028-12-31",
       "status": "live",
       "image": "events/namdaemun/map.png",
-      "summary": "600년 남대문시장 골목 지도 위에서 내 위치를 실시간으로. 갈치조림·칼국수 골목, 상가, 화장실·환전 검색과 길찾기."
+      "summary": "남대문시장 골목 지도 위에서 내 위치를 실시간으로. 인기 가게 25곳·회현역 출구·화장실 검색과 길찾기."
     },
     {
       "slug": "seoul-bbq-2026",
