@@ -1,0 +1,25 @@
+{
+ "event": "남대문시장",
+ "baseMap": "OSM",
+ "image": "map.png",
+ "liveEdit": true,
+ "track": "heat",
+ "corners": {
+  "topLeft": {
+   "lat": 37.562,
+   "lng": 126.9738
+  },
+  "topRight": {
+   "lat": 37.562,
+   "lng": 126.9816
+  },
+  "bottomLeft": {
+   "lat": 37.5566,
+   "lng": 126.9738
+  },
+  "bottomRight": {
+   "lat": 37.5566,
+   "lng": 126.9816
+  }
+ }
+}
