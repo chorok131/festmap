@@ -40,7 +40,7 @@
 
     <header class="hero">
       <h1>개인정보처리방침</h1>
-      <p>미니맵(minimap.kr) · 시행일 2026년 7월 13일</p>
+      <p>미니맵(minimap.kr) · 시행일 2026년 12월 20일</p>
     </header>
 
     <section>
@@ -64,6 +64,7 @@
         <li><b>이용 집계</b> — 지도 열람 수, 위치 기능 사용 수(숫자 카운터).</li>
         <li><b>이용 기록</b> — 열람·위치 기능 사용 여부와 시각을 무작위 세션 ID 단위로 기록합니다. 세션 ID는 브라우저를 닫으면 새로 만들어지며, 성명·연락처 등 다른 정보와 결합하지 않아 특정 개인을 알아볼 수 없습니다.</li>
         <li><b>방문 히트맵(적용 행사에 한함)</b> — 약도를 큰 격자 칸으로 나누어 "어느 칸에 방문이 있었는지" 칸 단위 카운터만 집계합니다. 좌표·세션 ID·정밀 시각은 서버에 저장하지 않고 일(日) 단위로만 집계하므로 개인의 이동 경로를 복원할 수 없습니다.</li>
+        <li><b>웹 방문 통계</b> — Cloudflare Web Analytics로 페이지 조회 수, 유입 경로, 국가, 브라우저 종류, 페이지 로딩 속도를 집계합니다. 쿠키나 기기 식별값을 쓰지 않아 특정 개인을 알아볼 수 없습니다.</li>
       </ul>
 
       <h2>3. 동선 수집은 별도 동의가 있을 때만</h2>
@@ -89,6 +90,7 @@
         <tr><th>수탁 업체</th><th>위탁 업무</th><th>처리 국가</th></tr>
         <tr><td>Google LLC — Firebase (Cloud Firestore)</td><td>익명 통계 데이터 저장</td><td>대한민국 (서울 리전, asia-northeast3)</td></tr>
         <tr><td>Google LLC — Google Forms·Gmail</td><td>제작 문의 접수·연락</td><td>국외(미국 등) 서버에 저장될 수 있음</td></tr>
+        <tr><td>Cloudflare, Inc. — Web Analytics</td><td>웹 방문 통계 집계</td><td>국외(미국 등) 서버에서 처리될 수 있음</td></tr>
         <tr><td>GitHub, Inc. — GitHub Pages</td><td>웹사이트 호스팅</td><td>미국 (접속 과정에서 IP 등 접속 기록이 인프라 차원에서 처리될 수 있음)</td></tr>
       </table>
       <p class="note">국외 이전에 관한 문의나 이전을 원하지 않으시는 경우 아래 연락처로 알려주세요.</p>
@@ -118,11 +120,15 @@
 
       <h2>11. 방침의 변경</h2>
       <p>이 방침이 바뀌면 이 페이지에 변경 사항과 시행일을 게시합니다.</p>
+      <ul>
+        <li>2026년 12월 20일 — 웹 방문 통계(Cloudflare Web Analytics) 수집과 위탁 업체를 추가했습니다. (이전 시행일 2026년 7월 13일)</li>
+      </ul>
     </section>
 
     <footer>
       미니맵 · <a href="index.html">minimap.kr</a> · 문의 <a href="mailto:minimapkr3@gmail.com">minimapkr3@gmail.com</a>
     </footer>
   </div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "86ffd00df36a481284f17dbfe6017f33"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
