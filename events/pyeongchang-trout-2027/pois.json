@@ -1,6 +1,10 @@
 {
  "hint": "화장실, 눈썰매, 얼음낚시…",
  "cats": {
+  "fishing": {
+   "label": "낚시",
+   "color": "#0369a1"
+  },
   "ticket": {
    "label": "매표소"
   },
