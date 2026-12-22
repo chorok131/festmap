@@ -24,6 +24,20 @@
       "summary": "남대문시장 골목 지도 위에서 내 위치를 실시간으로. 인기 가게 25곳·회현역 출구·화장실 검색과 길찾기."
     },
     {
+      "slug": "pyeongchang-trout-2027",
+      "short": "songeo",
+      "unlisted": true,
+      "name": "제18회 평창송어축제",
+      "venue": "진부면 오대천 일원",
+      "city": "강원 평창군",
+      "start": "2027-01-08",
+      "end": "2027-02-09",
+      "_dates": "개장 '예정일' — 오대천 결빙에 따라 바뀔 수 있음(공식 홈페이지 팝업, 2026-12-22 확인). 약도는 2026년판",
+      "status": "upcoming",
+      "image": "events/pyeongchang-trout-2027/map.jpg",
+      "summary": "평창송어축제 행사장 지도 위에서 내 현재 위치와 방향을 실시간으로 보여주는 길찾기 지도. 낚시터·매표소·화장실·주차장·의무실 검색과 거리 안내."
+    },
+    {
       "slug": "seoul-bbq-2026",
       "short": "seoulbbq",
       "unlisted": true,
