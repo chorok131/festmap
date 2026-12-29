@@ -552,7 +552,7 @@
       }
       document.title = (g.event || '미니맵') + ' · 현위치 지도';
       document.getElementById('title').textContent = (g.event || '미니맵') + ' ▾';
-      if (typeof g.locateZoom === 'number') LOCATE_ZOOM = PICK_ZOOM = g.locateZoom;
+      if (typeof g.locateZoom === 'number') { LOCATE_ZOOM = g.locateZoom; PICK_ZOOM = LOCATE_ZOOM + 0.5; }   // 고른 곳은 반 단계 더 가깝게 — 같게 두면 약도 맨 위쪽 핀의 말풍선이 검색칸에 가려짐
       Festmap.setConfig({ mode: g.track || 'counts', sampleSec: g.sampleSec });   // track: 'counts'(기본)|'full'(동선)|'off', sampleSec: full 좌표 간격(초, 기본 180)
       const imgUrl = BASE + g.image;
       const loaded = await new Promise((res) => {
@@ -1094,8 +1094,10 @@
             const x = +row.dataset.x, y = +row.dataset.y;
             const p = POIS.find(pp => pp.x === x && pp.y === y);
             res.classList.remove('on'); q.value = '';
-            lockView(); map.setView(poiLatLng(p), PICK_ZOOM, { animate: true });
-            openPoi(p);
+            lockView();
+            // 이동이 끝난 뒤에 말풍선을 연다. 먼저 열면 말풍선의 자동 이동이 지도 이동을 끊어서, 확대 정도가 같을 때 고른 곳이 화면 가운데로 안 온다
+            map.once('moveend', () => openPoi(p));
+            map.setView(poiLatLng(p), PICK_ZOOM, { animate: true });
           };
         });
       });
