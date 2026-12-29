@@ -221,7 +221,7 @@
     })();
   </script>
   <script>
-    const LOCATE_ZOOM = 1;
+    let LOCATE_ZOOM = 1, PICK_ZOOM = 2;   // '내 위치'·검색으로 고른 곳의 확대 정도(약도 픽셀 기준, 1 = 2배). 약도가 촘촘한 행사는 georef.json "locateZoom"으로 낮춤
     // ── 어느 행사인가: ?event=슬러그 (없으면 목록으로) ──────────────
     const SLUG = new URLSearchParams(location.search).get('event');
     if (!SLUG) { location.replace('index.html'); }
@@ -552,6 +552,7 @@
       }
       document.title = (g.event || '미니맵') + ' · 현위치 지도';
       document.getElementById('title').textContent = (g.event || '미니맵') + ' ▾';
+      if (typeof g.locateZoom === 'number') LOCATE_ZOOM = PICK_ZOOM = g.locateZoom;
       Festmap.setConfig({ mode: g.track || 'counts', sampleSec: g.sampleSec });   // track: 'counts'(기본)|'full'(동선)|'off', sampleSec: full 좌표 간격(초, 기본 180)
       const imgUrl = BASE + g.image;
       const loaded = await new Promise((res) => {
@@ -734,6 +735,7 @@
     }
 
     let POIS = [], pinLayer = L.layerGroup(), labelLayer = L.layerGroup(), activeCats = new Set();
+    let hideIds = false;    // 내부 번호(id)를 검색·말풍선에서 숨김 — pois.json "hideIds":true. 서울숲 C25처럼 번호가 안내판 코드인 행사는 그대로 보여줌
     let chipOrder = null;   // 행사별 칩(카테고리) 순서 오버라이드 — null이면 CHIP_ORDER 기본
     const poiLatLng = (p) => L.latLng(H - p.y, p.x);
     function escHtml(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
@@ -765,6 +767,7 @@
       POIS = (data.pois || []).filter(p => p && p.x != null && p.y != null);
       applyCustomCats(data.cats);                   // 행사별 칩 라벨 오버라이드(pois.json의 "cats"). 라벨만 주면 아이콘·색 유지
       if (Array.isArray(data.order)) chipOrder = data.order.slice();   // 행사별 칩 순서(pois.json의 "order")
+      hideIds = !!data.hideIds;
       if (data.hint) document.getElementById('q').placeholder = data.hint;   // 행사별 검색칸 예시(pois.json의 "hint")
       if (LIVE_EDIT) {                              // 셀프 편집 켠 행사: 저장본 있으면 그걸로 대체
         const live = await loadLivePois();
@@ -897,7 +900,7 @@
         btns = `<button onclick="window._toggleFav(${p.x},${p.y})" style="${bstyle};display:flex;align-items:center;justify-content:center;gap:5px;background:${faved ? '#e5e7eb' : '#f59e0b'};color:${faved ? '#111' : '#fff'}">${svgIcon('star', 15)} ${faved ? '즐겨찾기 해제' : '즐겨찾기에 추가'}</button>`;
       }
       const html = `<div style="min-width:150px">
-        <div style="display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px;margin-bottom:6px"><span style="color:${c.color || '#2563eb'}">${svgIcon(c.icon || 'pin', 18)}</span> <span>${escHtml(p.name || c.label || '')}${p.id ? ' <span style="color:#9ca3af;font-weight:400">(' + escHtml(p.id) + ')</span>' : ''}</span></div>
+        <div style="display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px;margin-bottom:6px"><span style="color:${c.color || '#2563eb'}">${svgIcon(c.icon || 'pin', 18)}</span> <span>${escHtml(p.name || c.label || '')}${p.id && !hideIds ? ' <span style="color:#9ca3af;font-weight:400">(' + escHtml(p.id) + ')</span>' : ''}</span></div>
         ${distLine(p.x, p.y)}${btns}
       </div>`;
       L.popup({ closeButton: true, autoPan: true }).setLatLng(poiLatLng(p)).setContent(html).openOn(map);
@@ -1076,14 +1079,14 @@
         if (!v) { res.classList.remove('on'); res.innerHTML = ''; return; }
         const hits = POIS.filter(p => p.cat !== 'label' && (
           (p.name || '').toLowerCase().includes(v) ||
-          (p.id || '').toLowerCase().includes(v) ||
+          (!hideIds && (p.id || '').toLowerCase().includes(v)) ||
           ((CAT[p.cat] || {}).label || '').includes(v)
         )).slice(0, 20);
         res.innerHTML = hits.map(p => {
           const c = CAT[p.cat] || {};
           return `<div class="row" data-x="${p.x}" data-y="${p.y}">
             <span class="ic" style="color:${c.color || '#2563eb'}">${svgIcon(c.icon || 'pin', 18)}</span>
-            <span>${escHtml(p.name || c.label || '')}${p.id ? ' <span class="sub">' + escHtml(p.id) + '</span>' : ''}</span></div>`;
+            <span>${escHtml(p.name || c.label || '')}${p.id && !hideIds ? ' <span class="sub">' + escHtml(p.id) + '</span>' : ''}</span></div>`;
         }).join('') || '<div class="row"><span class="sub">검색 결과가 없어요</span></div>';
         res.classList.add('on');
         res.querySelectorAll('.row[data-x]').forEach(row => {
@@ -1091,7 +1094,7 @@
             const x = +row.dataset.x, y = +row.dataset.y;
             const p = POIS.find(pp => pp.x === x && pp.y === y);
             res.classList.remove('on'); q.value = '';
-            lockView(); map.setView(poiLatLng(p), 2, { animate: true });
+            lockView(); map.setView(poiLatLng(p), PICK_ZOOM, { animate: true });
             openPoi(p);
           };
         });
@@ -1155,7 +1158,7 @@
       sharedMarker = L.marker(poiLatLng(sharedXY), { icon: pinIcon('shared', true), zIndexOffset: 950 }).addTo(map);
       const t = +sp.get('t');
       const ago = t ? ' · ' + Math.max(0, Math.round((Date.now() - t) / 60000)) + '분 전' : '';
-      lockView(); map.setView(poiLatLng(sharedXY), 1);
+      lockView(); map.setView(poiLatLng(sharedXY), LOCATE_ZOOM);
       document.getElementById('navName').textContent = '공유받은 위치' + ago;
       document.getElementById('navbar').classList.add('on');
       document.getElementById('follow').classList.add('navup');   // 카드가 "내 위치" 버튼을 가리지 않게 위로

@@ -4,6 +4,7 @@
  "image": "map.webp",
  "liveEdit": true,
  "track": "heat",
+ "locateZoom": -1,
  "corners": {
   "topLeft": {
    "lat": 37.562,
