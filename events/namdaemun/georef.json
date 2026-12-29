@@ -1,7 +1,7 @@
 {
  "event": "남대문시장",
  "baseMap": "OSM",
- "image": "map.png",
+ "image": "map.webp",
  "liveEdit": true,
  "track": "heat",
  "corners": {
